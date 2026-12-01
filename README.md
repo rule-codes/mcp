@@ -1,0 +1,21 @@
+# mcp
+
+Use this package when you want to expose tools to a model through a Model Context Protocol server over stdio. Start from `MCP.Server` with a list of `MCP.Server.Tool` values, and feed each line you read to `MCP.Server.respond(to:)`. Reading and writing the stream is left to you. To serve the same server over Streamable HTTP, depend on `MCP Server HTTP` and mount `MCP.Server.HTTP.respond(to:)`, a function of an RFC 9110 request to an RFC 9110 response, in any HTTP server; give it `MCP.Server.Gate.origin(_:)` to refuse cross-origin requests and `MCP.Server.Gate.bearer(realm:accepts:)` to ask for a Bearer token. To describe a tool's arguments without writing JSON Schema, make it with `MCP.Server.Tool.init(name:description:parameters:annotations:call:)` and a list of `MCP.Server.Parameter` values. If you only need the protocol's message types, use swift-model-context-protocol, and for JSON-RPC alone, swift-json-rpc-standard.
+
+## Laws
+
+- `MCP.Server.respond(to:)` takes one message and returns one line of JSON with no newline in it, or nil when no answer is due. Notifications, and responses to requests the server never sent, get nil. A message whose id is null is a request and is answered.
+- The server answers `initialize`, `ping`, `tools/list` and `tools/call`, and advertises only the tools capability. Any other method is answered with method not found (-32601).
+- On `initialize` the server agrees to the client's protocol version if it is one of its `versions`, and otherwise offers the newest of them.
+- Text that isn't JSON gets a parse error (-32700) with a null id. JSON that isn't a request object, such as a batch array, gets an invalid request error (-32600). A call to a tool that doesn't exist gets invalid params (-32602).
+- Tools are found by name, and the first with that name wins. A tool that fails returns `MCP.Tool.Call.Result.failure(_:)`, which reaches the model as a tool result marked as an error, not as a protocol error.
+- A tool result built from JSON carries the value twice: as structured content, and as its serialized text in a single text block, compact unless it is made with `layout: .pretty`.
+- A tool made with `MCP.Server.Tool.init(name:description:input:isReadOnly:call:)` is always marked as neither destructive nor open world.
+- A tool made with `MCP.Server.Tool.init(name:description:parameters:annotations:call:)` carries the annotations it is given, none unless given, and takes an object with one property per parameter, in the order given, and lists the required ones under `required`, which is left out when none is. A name given twice keeps its first parameter. A `MCP.Server.Schema.choice` is a string with an `enum`, and an `array` names its elements' schema under `items`.
+- `MCP.Server.HTTP.respond(to:)` reads the request body as one JSON-RPC message. A request gets 200 with its response as `application/json`; a notification or a response gets 202 with no body.
+- A body that is not JSON, or JSON that is not a request object, gets 400 with the JSON-RPC parse error (-32700) or invalid request error (-32600) and a null id. A request the server reads but cannot serve, such as an unknown method, gets 200 with its JSON-RPC error.
+- Every response, refusals included, carries `Cache-Control: no-store`, in place of any the gates wrote.
+- The gates run in order before anything else, and the first that refuses answers. With no gates, every request is let through.
+- Any method but POST gets 405 with `Allow: POST`. Server-sent events and sessions (`Mcp-Session-Id`) are not offered yet; a GET is where a stream would go.
+- `Gate.bearer(realm:accepts:)` reads the `Authorization` field through swift-rfc-6750. No Bearer credentials gets 401 with a bare `Bearer` challenge; a token that does not parse or that `accepts` refuses gets 401 with `error="invalid_token"`; two `Authorization` fields get 400 with `error="invalid_request"`. The challenge names the realm when given.
+- `Gate.origin(_:)` and `Gate.origin(allows:)` read the `Origin` field through swift-rfc-6454. A request without one passes, since only browsers send it. An origin that is not allowed, `null` against a list, a value that is not one serialized origin, or two `Origin` fields get 403. `Gate.origin(_:)` compares by RFC 6454's same-origin test, so `https://a.example` and `https://A.example:443` are one origin.

@@ -1,0 +1,97 @@
+// swift-tools-version: 6.4
+
+import PackageDescription
+
+let package = Package(
+    name: "mcp",
+    platforms: [
+        .macOS(.v27),
+        .iOS(.v27),
+        .tvOS(.v27),
+        .watchOS(.v27),
+        .visionOS(.v27),
+    ],
+    products: [
+        .library(
+            name: "MCP Server",
+            targets: ["MCP Server"]
+        ),
+        .library(
+            name: "MCP Server HTTP",
+            targets: ["MCP Server HTTP"]
+        ),
+    ],
+    dependencies: [
+        .package(url: "https://github.com/rule-codes/json", branch: "main"),
+        .package(
+            url: "https://github.com/rule-codes/json-rpc-standard",
+            branch: "main"
+        ),
+        .package(
+            url: "https://github.com/rule-codes/linux-foundation-model-context-protocol",
+            branch: "main"
+        ),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-8259", branch: "main"),
+        .package(url: "https://github.com/rule-codes/byte", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-6750", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-6454", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
+    ],
+    targets: [
+        .target(
+            name: "MCP Server",
+            dependencies: [
+                .product(name: "JSON", package: "json"),
+                .product(name: "JSON RPC Standard", package: "json-rpc-standard"),
+                .product(name: "Model Context Protocol", package: "linux-foundation-model-context-protocol"),
+                .product(name: "RFC 8259", package: "ietf-rfc-8259"),
+            ]
+        ),
+        .target(
+            name: "MCP Server HTTP",
+            dependencies: [
+                .target(name: "MCP Server"),
+                .product(name: "Byte", package: "byte"),
+                .product(name: "JSON RPC Standard", package: "json-rpc-standard"),
+                .product(name: "RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "RFC 6750", package: "ietf-rfc-6750"),
+                .product(name: "RFC 6454", package: "ietf-rfc-6454"),
+            ]
+        ),
+        .testTarget(
+            name: "MCP Server Tests",
+            dependencies: [
+                .target(name: "MCP Server"),
+                .product(name: "JSON", package: "json"),
+            ]
+        ),
+        .testTarget(
+            name: "MCP Server HTTP Tests",
+            dependencies: [
+                .target(name: "MCP Server HTTP"),
+                .product(name: "Byte", package: "byte"),
+                .product(name: "JSON", package: "json"),
+                .product(name: "RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "RFC 6454", package: "ietf-rfc-6454"),
+                .product(name: "RFC 6750", package: "ietf-rfc-6750"),
+                .product(name: "RFC 9110", package: "ietf-rfc-9110"),
+            ]
+        ),
+    ],
+    swiftLanguageModes: [.v6]
+)
+
+for target in package.targets where ![.system, .binary, .plugin, .macro].contains(target.type) {
+    target.swiftSettings =
+        (target.swiftSettings ?? []) + [
+            .strictMemorySafety(),
+            .enableUpcomingFeature("ExistentialAny"),
+            .enableUpcomingFeature("InternalImportsByDefault"),
+            .enableUpcomingFeature("MemberImportVisibility"),
+            .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+            .enableUpcomingFeature("InferIsolatedConformances"),
+            .enableExperimentalFeature("Lifetimes"),
+            .treatAllWarnings(as: .error),
+        ]
+}

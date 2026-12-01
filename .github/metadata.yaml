@@ -1,0 +1,10 @@
+# .github/metadata.yaml
+description: "A tools-only Model Context Protocol server: answers JSON-RPC lines with registered tools."
+topics:
+  - model-context-protocol
+  - mcp
+  - server
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: compositions
