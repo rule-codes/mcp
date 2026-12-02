@@ -24,7 +24,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/rule-codes/json", branch: "main"),
         .package(
-            url: "https://github.com/rule-codes/json-rpc-standard",
+            url: "https://github.com/rule-codes/jsonrpc-org-json-rpc",
             branch: "main"
         ),
         .package(
@@ -43,7 +43,7 @@ let package = Package(
             name: "MCP Server",
             dependencies: [
                 .product(name: "JSON", package: "json"),
-                .product(name: "JSON RPC Standard", package: "json-rpc-standard"),
+                .product(name: "JSON RPC Standard", package: "jsonrpc-org-json-rpc"),
                 .product(name: "Model Context Protocol", package: "linux-foundation-model-context-protocol"),
                 .product(name: "RFC 8259", package: "ietf-rfc-8259"),
             ]
@@ -53,7 +53,7 @@ let package = Package(
             dependencies: [
                 .target(name: "MCP Server"),
                 .product(name: "Byte", package: "byte"),
-                .product(name: "JSON RPC Standard", package: "json-rpc-standard"),
+                .product(name: "JSON RPC Standard", package: "jsonrpc-org-json-rpc"),
                 .product(name: "RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "RFC 6750", package: "ietf-rfc-6750"),
                 .product(name: "RFC 6454", package: "ietf-rfc-6454"),
