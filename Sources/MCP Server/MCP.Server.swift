@@ -100,16 +100,20 @@ extension MCP.Server {
                 serverInfo: info,
                 instructions: instructions
             ).value
+
         case .ping:
             return .object(IETF.RFC.`8259`.Object())
+
         case .toolsList:
             return MCP.Tool.List.Result(tools: tools.map(\.definition)).value
+
         case .toolsCall:
             let call = try MCP.Tool.Call(request.params?.value)
             guard let tool = tools.first(where: { $0.definition.name == call.name }) else {
                 throw JSON_RPC.Error(code: .invalidParams, message: "Unknown tool: \(call.name)")
             }
             return await tool.call(JSON(.object(call.arguments))).value
+
         default:
             throw JSON_RPC.Error(code: .methodNotFound, message: "Method not found")
         }
