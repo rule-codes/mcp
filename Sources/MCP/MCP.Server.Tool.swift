@@ -22,11 +22,11 @@ extension MCP.Server.Tool {
         name: String,
         description: String,
         input: JSON,
-        isReadOnly: Bool,
+        environment: Environment,
         call: @escaping @Sendable (JSON) async -> MCP.Tool.Call.Result
     ) {
         let annotations = MCP.Tool.Annotations(
-            readOnlyHint: isReadOnly,
+            readOnlyHint: environment == .unmodified,
             destructiveHint: false,
             openWorldHint: false
         )
@@ -58,6 +58,30 @@ extension MCP.Server.Tool {
                 inputSchema: IETF.RFC.`8259`.Value(parameters.schema),
                 annotations: annotations
             ),
+            call: call
+        )
+    }
+}
+
+extension MCP.Server.Tool {
+
+    @available(
+        *,
+        deprecated,
+        message: "rewrite: Tool(name: $0, description: $1, input: $2, environment: $3 ? .unmodified : .modified, call: $4)"
+    )
+    public init(
+        name: String,
+        description: String,
+        input: JSON,
+        isReadOnly: Bool,
+        call: @escaping @Sendable (JSON) async -> MCP.Tool.Call.Result
+    ) {
+        self.init(
+            name: name,
+            description: description,
+            input: input,
+            environment: isReadOnly ? .unmodified : .modified,
             call: call
         )
     }

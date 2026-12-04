@@ -1,5 +1,5 @@
 import JSON
-import MCP_Server
+import MCP
 import Testing
 
 @Suite
@@ -14,7 +14,7 @@ struct `MCP.Server Tests` {
                 name: "echo",
                 description: "Echoes.",
                 input: .object([("type", "object")]),
-                isReadOnly: true
+                environment: .unmodified
             ) { arguments in
                 MCP.Tool.Call.Result(value: .object([("said", arguments["text"])]))
             },
@@ -22,7 +22,7 @@ struct `MCP.Server Tests` {
                 name: "fail",
                 description: "Fails.",
                 input: .object([("type", "object")]),
-                isReadOnly: true
+                environment: .unmodified
             ) { _ in
                 .failure("no")
             },

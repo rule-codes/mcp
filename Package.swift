@@ -13,13 +13,19 @@ let package = Package(
     ],
     products: [
         .library(
-            name: "MCP Server",
-            targets: ["MCP Server"]
+            name: "MCP",
+            targets: ["MCP"]
         ),
         .library(
             name: "MCP Server HTTP",
             targets: ["MCP Server HTTP"]
         ),
+    ],
+    traits: [
+        .trait(
+            name: "HTTP",
+            description: "MCP Server HTTP: the server over Streamable HTTP, with RFC 9110 requests and responses."
+        )
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/json", branch: "main"),
@@ -40,7 +46,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "MCP Server",
+            name: "MCP",
             dependencies: [
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON RPC Standard", package: "jsonrpc-org-json-rpc"),
@@ -51,7 +57,7 @@ let package = Package(
         .target(
             name: "MCP Server HTTP",
             dependencies: [
-                .target(name: "MCP Server"),
+                .target(name: "MCP"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "JSON RPC Standard", package: "jsonrpc-org-json-rpc"),
                 .product(name: "RFC 9110", package: "ietf-rfc-9110"),
@@ -60,9 +66,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "MCP Server Tests",
+            name: "MCP Tests",
             dependencies: [
-                .target(name: "MCP Server"),
+                .target(name: "MCP"),
                 .product(name: "JSON", package: "json"),
             ]
         ),

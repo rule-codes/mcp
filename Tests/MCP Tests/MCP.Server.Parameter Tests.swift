@@ -1,5 +1,5 @@
 import JSON
-import MCP_Server
+import MCP
 import Testing
 
 @Suite
