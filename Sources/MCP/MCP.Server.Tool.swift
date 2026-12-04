@@ -68,7 +68,7 @@ extension MCP.Server.Tool {
     @available(
         *,
         deprecated,
-        message: "rewrite: Tool(name: $0, description: $1, input: $2, environment: $3 ? .unmodified : .modified, call: $4)"
+        message: "rewrite: Tool.init(name: $0, description: $1, input: $2, environment: $3 ? .unmodified : .modified, call: $4)"
     )
     public init(
         name: String,

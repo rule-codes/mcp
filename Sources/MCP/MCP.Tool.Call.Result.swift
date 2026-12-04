@@ -18,13 +18,13 @@ extension MCP.Tool.Call.Result {
 
 extension MCP.Tool.Call.Result {
 
-    @available(*, deprecated, message: "rewrite: Result(value: $0, outcome: $1 ? .failed : .succeeded)")
+    @available(*, deprecated, message: "rewrite: Result.init(value: $0, outcome: $1 ? .failed : .succeeded)")
     @_disfavoredOverload
     public init(value: JSON, isError: Bool) {
         self.init(value: value, outcome: isError ? .failed : .succeeded)
     }
 
-    @available(*, deprecated, message: "rewrite: Result(value: $0, outcome: $1 ? .failed : .succeeded, layout: $2)")
+    @available(*, deprecated, message: "rewrite: Result.init(value: $0, outcome: $1 ? .failed : .succeeded, layout: $2)")
     @_disfavoredOverload
     public init(value: JSON, isError: Bool, layout: Layout) {
         self.init(value: value, outcome: isError ? .failed : .succeeded, layout: layout)
