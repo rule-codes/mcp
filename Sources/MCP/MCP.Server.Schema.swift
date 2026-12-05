@@ -1,7 +1,7 @@
 public import JSON
-public import Model_Context_Protocol
+public import Linux_Foundation_Model_Context_Protocol
 
-extension MCP.Server {
+extension LinuxFoundation.ModelContextProtocol.Server {
     /// The JSON type of a tool parameter's value.
     public indirect enum Schema: Sendable, Hashable {
         case string
@@ -17,7 +17,7 @@ extension MCP.Server {
     }
 }
 
-extension MCP.Server.Schema {
+extension LinuxFoundation.ModelContextProtocol.Server.Schema {
     /// This schema as JSON Schema.
     public var json: JSON {
         switch self {

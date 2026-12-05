@@ -49,9 +49,9 @@ let package = Package(
             name: "MCP",
             dependencies: [
                 .product(name: "JSON", package: "json"),
-                .product(name: "JSON RPC Standard", package: "jsonrpc-org-json-rpc"),
-                .product(name: "Model Context Protocol", package: "linux-foundation-model-context-protocol"),
-                .product(name: "RFC 8259", package: "ietf-rfc-8259"),
+                .product(name: "JSONRPC JSON RPC", package: "jsonrpc-org-json-rpc"),
+                .product(name: "Linux Foundation Model Context Protocol", package: "linux-foundation-model-context-protocol"),
+                .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
             ]
         ),
         .target(
@@ -59,10 +59,10 @@ let package = Package(
             dependencies: [
                 .target(name: "MCP"),
                 .product(name: "Byte", package: "byte"),
-                .product(name: "JSON RPC Standard", package: "jsonrpc-org-json-rpc"),
-                .product(name: "RFC 9110", package: "ietf-rfc-9110"),
-                .product(name: "RFC 6750", package: "ietf-rfc-6750"),
-                .product(name: "RFC 6454", package: "ietf-rfc-6454"),
+                .product(name: "JSONRPC JSON RPC", package: "jsonrpc-org-json-rpc"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "IETF RFC 6750", package: "ietf-rfc-6750"),
+                .product(name: "IETF RFC 6454", package: "ietf-rfc-6454"),
             ]
         ),
         .testTarget(
@@ -78,10 +78,10 @@ let package = Package(
                 .target(name: "MCP Server HTTP"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "JSON", package: "json"),
-                .product(name: "RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "RFC 6454", package: "ietf-rfc-6454"),
-                .product(name: "RFC 6750", package: "ietf-rfc-6750"),
-                .product(name: "RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "IETF RFC 6454", package: "ietf-rfc-6454"),
+                .product(name: "IETF RFC 6750", package: "ietf-rfc-6750"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
             ]
         ),
     ],

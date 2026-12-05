@@ -1,15 +1,15 @@
 public import JSON
-public import Model_Context_Protocol
-import RFC_8259
+public import Linux_Foundation_Model_Context_Protocol
+import IETF_RFC_8259
 
-extension MCP.Server {
+extension LinuxFoundation.ModelContextProtocol.Server {
     public struct Tool: Sendable {
-        public var definition: MCP.Tool
-        public var call: @Sendable (JSON) async -> MCP.Tool.Call.Result
+        public var definition: LinuxFoundation.ModelContextProtocol.Tool
+        public var call: @Sendable (JSON) async -> LinuxFoundation.ModelContextProtocol.Tool.Call.Result
 
         public init(
-            definition: MCP.Tool,
-            call: @escaping @Sendable (JSON) async -> MCP.Tool.Call.Result
+            definition: LinuxFoundation.ModelContextProtocol.Tool,
+            call: @escaping @Sendable (JSON) async -> LinuxFoundation.ModelContextProtocol.Tool.Call.Result
         ) {
             self.definition = definition
             self.call = call
@@ -17,21 +17,21 @@ extension MCP.Server {
     }
 }
 
-extension MCP.Server.Tool {
+extension LinuxFoundation.ModelContextProtocol.Server.Tool {
     public init(
         name: String,
         description: String,
         input: JSON,
         environment: Environment,
-        call: @escaping @Sendable (JSON) async -> MCP.Tool.Call.Result
+        call: @escaping @Sendable (JSON) async -> LinuxFoundation.ModelContextProtocol.Tool.Call.Result
     ) {
-        let annotations = MCP.Tool.Annotations(
+        let annotations = LinuxFoundation.ModelContextProtocol.Tool.Annotations(
             readOnlyHint: environment == .unmodified,
             destructiveHint: false,
             openWorldHint: false
         )
         self.init(
-            definition: MCP.Tool(
+            definition: LinuxFoundation.ModelContextProtocol.Tool(
                 name: name,
                 description: description,
                 inputSchema: IETF.RFC.`8259`.Value(input),
@@ -42,17 +42,17 @@ extension MCP.Server.Tool {
     }
 }
 
-extension MCP.Server.Tool {
+extension LinuxFoundation.ModelContextProtocol.Server.Tool {
     /// A tool whose input schema is built from its parameters, as `[MCP.Server.Parameter].schema` describes.
     public init(
         name: String,
         description: String,
-        parameters: [MCP.Server.Parameter],
-        annotations: MCP.Tool.Annotations = MCP.Tool.Annotations(),
-        call: @escaping @Sendable (JSON) async -> MCP.Tool.Call.Result
+        parameters: [LinuxFoundation.ModelContextProtocol.Server.Parameter],
+        annotations: LinuxFoundation.ModelContextProtocol.Tool.Annotations = LinuxFoundation.ModelContextProtocol.Tool.Annotations(),
+        call: @escaping @Sendable (JSON) async -> LinuxFoundation.ModelContextProtocol.Tool.Call.Result
     ) {
         self.init(
-            definition: MCP.Tool(
+            definition: LinuxFoundation.ModelContextProtocol.Tool(
                 name: name,
                 description: description,
                 inputSchema: IETF.RFC.`8259`.Value(parameters.schema),
@@ -63,7 +63,7 @@ extension MCP.Server.Tool {
     }
 }
 
-extension MCP.Server.Tool {
+extension LinuxFoundation.ModelContextProtocol.Server.Tool {
 
     @available(
         *,

@@ -3,30 +3,30 @@
     import JSON
     import MCP
     import MCP_Server_HTTP
-    import RFC_3986
-    import RFC_6454
-    import RFC_6750
-    import RFC_9110
+    import IETF_RFC_3986
+    import IETF_RFC_6454
+    import IETF_RFC_6750
+    import IETF_RFC_9110
     import Testing
 
     @Suite
     struct `MCP.Server.HTTP Tests` {
 
-        static let server = MCP.Server(
+        static let server = LinuxFoundation.ModelContextProtocol.Server(
             name: "test",
             version: "1.0.0",
             tools: [
-                MCP.Server.Tool(
+                LinuxFoundation.ModelContextProtocol.Server.Tool(
                     name: "echo",
                     description: "Echoes.",
-                    parameters: [MCP.Server.Parameter(name: "text", schema: .string)]
+                    parameters: [LinuxFoundation.ModelContextProtocol.Server.Parameter(name: "text", schema: .string)]
                 ) { arguments in
-                    MCP.Tool.Call.Result(value: .object([("said", arguments["text"])]))
+                    LinuxFoundation.ModelContextProtocol.Tool.Call.Result(value: .object([("said", arguments["text"])]))
                 }
             ]
         )
 
-        static let transport = MCP.Server.HTTP(
+        static let transport = LinuxFoundation.ModelContextProtocol.Server.HTTP(
             server: server,
             gates: [
                 .origin([IETF.RFC.`6454`.Origin(serialized: "https://app.example")!]),
@@ -172,7 +172,7 @@
 
         @Test
         func `a transport without gates admits every request`() async {
-            let response = await MCP.Server.HTTP(server: Self.server).respond(
+            let response = await LinuxFoundation.ModelContextProtocol.Server.HTTP(server: Self.server).respond(
                 to: Self.request(#"{"jsonrpc":"2.0","id":1,"method":"ping"}"#, fields: [])
             )
             #expect(response.status == .ok)

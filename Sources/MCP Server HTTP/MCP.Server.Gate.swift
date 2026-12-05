@@ -1,11 +1,11 @@
 #if HTTP
     public import Byte
     public import MCP
-    public import RFC_6454
-    public import RFC_6750
-    public import RFC_9110
+    public import IETF_RFC_6454
+    public import IETF_RFC_6750
+    public import IETF_RFC_9110
 
-    extension MCP.Server {
+    extension LinuxFoundation.ModelContextProtocol.Server {
         /// A check `MCP.Server.HTTP` makes a request pass before the server reads it. `refuse` returns the response that refuses the
         /// request, or nil to let it through.
         public struct Gate: Sendable {
@@ -21,7 +21,7 @@
         }
     }
 
-    extension MCP.Server.Gate {
+    extension LinuxFoundation.ModelContextProtocol.Server.Gate {
         /// Lets a request through only when its `Authorization` field holds a Bearer token (RFC 6750 §2.1) that
         /// `accepts` takes.
         ///

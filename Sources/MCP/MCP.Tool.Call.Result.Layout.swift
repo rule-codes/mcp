@@ -1,6 +1,6 @@
-public import Model_Context_Protocol
+public import Linux_Foundation_Model_Context_Protocol
 
-extension MCP.Tool.Call.Result {
+extension LinuxFoundation.ModelContextProtocol.Tool.Call.Result {
     public enum Layout: Sendable, Hashable {
         case compact
         case pretty

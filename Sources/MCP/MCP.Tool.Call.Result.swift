@@ -1,22 +1,22 @@
 public import JSON
-public import Model_Context_Protocol
-import RFC_8259
+public import Linux_Foundation_Model_Context_Protocol
+import IETF_RFC_8259
 
-extension MCP.Tool.Call.Result {
+extension LinuxFoundation.ModelContextProtocol.Tool.Call.Result {
     public init(value: JSON, outcome: Outcome = .succeeded, layout: Layout = .compact) {
         self.init(
-            content: [.text(value.serialize(pretty: layout == .pretty))],
+            content: [.text(value.serialize(layout: layout == .pretty ? .indented : .compacted))],
             structuredContent: IETF.RFC.`8259`.Value(value),
             isError: outcome == .failed
         )
     }
 
-    public static func failure(_ message: String) -> MCP.Tool.Call.Result {
-        MCP.Tool.Call.Result(value: .object([("error", .string(message))]), outcome: .failed)
+    public static func failure(_ message: String) -> LinuxFoundation.ModelContextProtocol.Tool.Call.Result {
+        LinuxFoundation.ModelContextProtocol.Tool.Call.Result(value: .object([("error", .string(message))]), outcome: .failed)
     }
 }
 
-extension MCP.Tool.Call.Result {
+extension LinuxFoundation.ModelContextProtocol.Tool.Call.Result {
 
     @available(*, deprecated, message: "rewrite: Result.init(value: $0, outcome: $1 ? .failed : .succeeded)")
     @_disfavoredOverload
