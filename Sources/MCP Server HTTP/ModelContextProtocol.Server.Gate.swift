@@ -5,7 +5,7 @@
     public import IETF_RFC_6750
     public import IETF_RFC_9110
 
-    extension LinuxFoundation.ModelContextProtocol.Server {
+    extension ModelContextProtocol.Server {
         /// A check `MCP.Server.HTTP` makes a request pass before the server reads it. `refuse` returns the response that refuses the
         /// request, or nil to let it through.
         public struct Gate: Sendable {
@@ -21,7 +21,7 @@
         }
     }
 
-    extension LinuxFoundation.ModelContextProtocol.Server.Gate {
+    extension ModelContextProtocol.Server.Gate {
         /// Lets a request through only when its `Authorization` field holds a Bearer token (RFC 6750 §2.1) that
         /// `accepts` takes.
         ///

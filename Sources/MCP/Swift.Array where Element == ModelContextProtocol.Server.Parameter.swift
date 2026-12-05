@@ -1,7 +1,7 @@
 public import JSON
-public import Linux_Foundation_Model_Context_Protocol
+import Linux_Foundation_Model_Context_Protocol
 
-extension Swift.Array where Element == LinuxFoundation.ModelContextProtocol.Server.Parameter {
+extension Swift.Array where Element == ModelContextProtocol.Server.Parameter {
     /// The JSON Schema of a tool's arguments: an object with one property per parameter, in order, and the names
     /// of the required ones. A name given twice keeps its first parameter.
     public var schema: JSON {

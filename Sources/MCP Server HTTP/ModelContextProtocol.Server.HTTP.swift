@@ -3,25 +3,25 @@
     public import MCP
     public import IETF_RFC_9110
 
-    extension LinuxFoundation.ModelContextProtocol.Server {
+    extension ModelContextProtocol.Server {
         /// The Streamable HTTP transport of the Model Context Protocol: one JSON-RPC message per POST, answered in the
         /// body of the HTTP response. It is a function of a request to a response, so any HTTP server can mount it.
         ///
         /// Server-sent events and sessions are not offered yet: a GET is refused with 405, and no `Mcp-Session-Id` is
         /// issued or read.
         public struct HTTP: Sendable {
-            public var server: LinuxFoundation.ModelContextProtocol.Server
+            public var server: ModelContextProtocol.Server
             /// Checks every request passes before its body is read, in order. The first gate that refuses answers.
-            public var gates: [LinuxFoundation.ModelContextProtocol.Server.Gate]
+            public var gates: [ModelContextProtocol.Server.Gate]
 
-            public init(server: LinuxFoundation.ModelContextProtocol.Server, gates: [LinuxFoundation.ModelContextProtocol.Server.Gate] = []) {
+            public init(server: ModelContextProtocol.Server, gates: [ModelContextProtocol.Server.Gate] = []) {
                 self.server = server
                 self.gates = gates
             }
         }
     }
 
-    extension LinuxFoundation.ModelContextProtocol.Server.HTTP {
+    extension ModelContextProtocol.Server.HTTP {
         public func respond(
             to request: IETF.RFC.`9110`.Message.Request<[Byte]>
         ) async -> IETF.RFC.`9110`.Message.Response<[Byte]> {
@@ -47,10 +47,10 @@
             let line = String(decoding: request.content ?? [], as: UTF8.self)
             switch await server.outcome(of: line) {
             case .answer(let message):
-                return Self.json(.ok, LinuxFoundation.ModelContextProtocol.Server.line(message))
+                return Self.json(.ok, ModelContextProtocol.Server.line(message))
 
             case .refusal(let message):
-                return Self.json(.badRequest, LinuxFoundation.ModelContextProtocol.Server.line(message))
+                return Self.json(.badRequest, ModelContextProtocol.Server.line(message))
 
             case .none:
                 return IETF.RFC.`9110`.Message.Response(status: .accepted, content: [])

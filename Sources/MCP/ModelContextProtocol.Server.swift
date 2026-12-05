@@ -3,11 +3,11 @@ package import JSONRPC_JSON_RPC
 public import Linux_Foundation_Model_Context_Protocol
 import IETF_RFC_8259
 
-extension LinuxFoundation.ModelContextProtocol {
+extension ModelContextProtocol {
     public struct Server: Sendable {
         public var info: LinuxFoundation.ModelContextProtocol.Implementation
         public var instructions: String?
-        public var tools: [LinuxFoundation.ModelContextProtocol.Server.Tool]
+        public var tools: [ModelContextProtocol.Server.Tool]
         /// The protocol versions this server speaks, in any order. On `initialize` a client asking for another
         /// version gets the newest of these (MCP versions are `YYYY-MM-DD` dates, so the greatest is the newest);
         /// an empty list answers `initialize` with an internal error.
@@ -16,7 +16,7 @@ extension LinuxFoundation.ModelContextProtocol {
         public init(
             info: LinuxFoundation.ModelContextProtocol.Implementation,
             instructions: String? = nil,
-            tools: [LinuxFoundation.ModelContextProtocol.Server.Tool],
+            tools: [ModelContextProtocol.Server.Tool],
             versions: [LinuxFoundation.ModelContextProtocol.Version] = LinuxFoundation.ModelContextProtocol.Version.all
         ) {
             self.info = info
@@ -27,14 +27,14 @@ extension LinuxFoundation.ModelContextProtocol {
     }
 }
 
-extension LinuxFoundation.ModelContextProtocol.Server {
+extension ModelContextProtocol.Server {
     public init(
         name: String,
         // swift-linter:disable:next raw concept
         // REASON: MCP Implementation.version is a free string in the protocol (Version.Semantic and Version.Tools refuse what servers may send); MCP.Implementation holds it raw for the same reason.
         version: String,
         instructions: String? = nil,
-        tools: [LinuxFoundation.ModelContextProtocol.Server.Tool]
+        tools: [ModelContextProtocol.Server.Tool]
     ) {
         self.init(
             info: LinuxFoundation.ModelContextProtocol.Implementation(name: name, version: version),
@@ -44,7 +44,7 @@ extension LinuxFoundation.ModelContextProtocol.Server {
     }
 }
 
-extension LinuxFoundation.ModelContextProtocol.Server {
+extension ModelContextProtocol.Server {
     public func respond(to line: String) async -> String? {
         switch await outcome(of: line) {
         case .answer(let response), .refusal(let response):

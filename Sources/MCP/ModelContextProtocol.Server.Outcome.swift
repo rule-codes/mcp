@@ -1,7 +1,7 @@
 package import JSONRPC_JSON_RPC
 import Linux_Foundation_Model_Context_Protocol
 
-extension LinuxFoundation.ModelContextProtocol.Server {
+extension ModelContextProtocol.Server {
     /// What `MCP.Server.outcome(of:)` makes of one message.
     package enum Outcome: Sendable {
         /// The response to a request.

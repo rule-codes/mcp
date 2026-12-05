@@ -5,12 +5,12 @@ import Testing
 @Suite
 struct `MCP.Server Tests` {
 
-    static let server = LinuxFoundation.ModelContextProtocol.Server(
+    static let server = ModelContextProtocol.Server(
         name: "test",
         version: "1.0.0",
         instructions: "Be kind.",
         tools: [
-            LinuxFoundation.ModelContextProtocol.Server.Tool(
+            ModelContextProtocol.Server.Tool(
                 name: "echo",
                 description: "Echoes.",
                 input: .object([("type", "object")]),
@@ -18,7 +18,7 @@ struct `MCP.Server Tests` {
             ) { arguments in
                 LinuxFoundation.ModelContextProtocol.Tool.Call.Result(value: .object([("said", arguments["text"])]))
             },
-            LinuxFoundation.ModelContextProtocol.Server.Tool(
+            ModelContextProtocol.Server.Tool(
                 name: "fail",
                 description: "Fails.",
                 input: .object([("type", "object")]),
@@ -139,7 +139,7 @@ struct `MCP.Server Tests` {
 
     @Test
     func `an unknown version gets the newest one whatever the order of versions`() async throws {
-        let server = LinuxFoundation.ModelContextProtocol.Server(
+        let server = ModelContextProtocol.Server(
             info: LinuxFoundation.ModelContextProtocol.Implementation(name: "test", version: "1.0.0"),
             tools: [],
             versions: ["2024-11-05", "2025-06-18", "2025-03-26"]
@@ -155,7 +155,7 @@ struct `MCP.Server Tests` {
 
     @Test
     func `a server with no versions answers initialize with an internal error`() async throws {
-        let server = LinuxFoundation.ModelContextProtocol.Server(
+        let server = ModelContextProtocol.Server(
             info: LinuxFoundation.ModelContextProtocol.Implementation(name: "test", version: "1.0.0"),
             tools: [],
             versions: []

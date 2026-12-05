@@ -12,21 +12,21 @@
     @Suite
     struct `MCP.Server.HTTP Tests` {
 
-        static let server = LinuxFoundation.ModelContextProtocol.Server(
+        static let server = ModelContextProtocol.Server(
             name: "test",
             version: "1.0.0",
             tools: [
-                LinuxFoundation.ModelContextProtocol.Server.Tool(
+                ModelContextProtocol.Server.Tool(
                     name: "echo",
                     description: "Echoes.",
-                    parameters: [LinuxFoundation.ModelContextProtocol.Server.Parameter(name: "text", schema: .string)]
+                    parameters: [ModelContextProtocol.Server.Parameter(name: "text", schema: .string)]
                 ) { arguments in
                     LinuxFoundation.ModelContextProtocol.Tool.Call.Result(value: .object([("said", arguments["text"])]))
                 }
             ]
         )
 
-        static let transport = LinuxFoundation.ModelContextProtocol.Server.HTTP(
+        static let transport = ModelContextProtocol.Server.HTTP(
             server: server,
             gates: [
                 .origin([IETF.RFC.`6454`.Origin(serialized: "https://app.example")!]),
@@ -172,7 +172,7 @@
 
         @Test
         func `a transport without gates admits every request`() async {
-            let response = await LinuxFoundation.ModelContextProtocol.Server.HTTP(server: Self.server).respond(
+            let response = await ModelContextProtocol.Server.HTTP(server: Self.server).respond(
                 to: Self.request(#"{"jsonrpc":"2.0","id":1,"method":"ping"}"#, fields: [])
             )
             #expect(response.status == .ok)

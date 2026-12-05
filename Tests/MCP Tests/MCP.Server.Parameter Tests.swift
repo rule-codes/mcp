@@ -7,15 +7,15 @@ struct `MCP.Server.Parameter Tests` {
 
     @Test
     func `a tool's schema is built from its parameters`() throws {
-        let tool = LinuxFoundation.ModelContextProtocol.Server.Tool(
+        let tool = ModelContextProtocol.Server.Tool(
             name: "search",
             description: "Searches.",
             parameters: [
-                LinuxFoundation.ModelContextProtocol.Server.Parameter(name: "query", schema: .string, description: "What to look for."),
-                LinuxFoundation.ModelContextProtocol.Server.Parameter(name: "limit", schema: .integer, isRequired: false),
-                LinuxFoundation.ModelContextProtocol.Server.Parameter(name: "order", schema: .choice(["new", "old"]), isRequired: false),
-                LinuxFoundation.ModelContextProtocol.Server.Parameter(name: "tags", schema: .array(.string)),
-                LinuxFoundation.ModelContextProtocol.Server.Parameter(name: "query", schema: .boolean),
+                ModelContextProtocol.Server.Parameter(name: "query", schema: .string, description: "What to look for."),
+                ModelContextProtocol.Server.Parameter(name: "limit", schema: .integer, isRequired: false),
+                ModelContextProtocol.Server.Parameter(name: "order", schema: .choice(["new", "old"]), isRequired: false),
+                ModelContextProtocol.Server.Parameter(name: "tags", schema: .array(.string)),
+                ModelContextProtocol.Server.Parameter(name: "query", schema: .boolean),
             ],
             annotations: LinuxFoundation.ModelContextProtocol.Tool.Annotations(readOnlyHint: true)
         ) { _ in .failure("unused") }
@@ -36,15 +36,15 @@ struct `MCP.Server.Parameter Tests` {
 
     @Test
     func `a tool without parameters takes an empty object and requires nothing`() {
-        let schema: JSON = [LinuxFoundation.ModelContextProtocol.Server.Parameter]().schema
+        let schema: JSON = [ModelContextProtocol.Server.Parameter]().schema
         #expect(schema == .object([("type", "object"), ("properties", .object([]))]))
         #expect(schema["required"].isNull)
     }
 
     @Test
     func `the schemas number, boolean and object have their JSON types`() {
-        #expect(LinuxFoundation.ModelContextProtocol.Server.Schema.number.json == .object([("type", "number")]))
-        #expect(LinuxFoundation.ModelContextProtocol.Server.Schema.boolean.json == .object([("type", "boolean")]))
-        #expect(LinuxFoundation.ModelContextProtocol.Server.Schema.object.json == .object([("type", "object")]))
+        #expect(ModelContextProtocol.Server.Schema.number.json == .object([("type", "number")]))
+        #expect(ModelContextProtocol.Server.Schema.boolean.json == .object([("type", "boolean")]))
+        #expect(ModelContextProtocol.Server.Schema.object.json == .object([("type", "object")]))
     }
 }

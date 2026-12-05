@@ -1,7 +1,7 @@
 public import JSON
-public import Linux_Foundation_Model_Context_Protocol
+import Linux_Foundation_Model_Context_Protocol
 
-extension LinuxFoundation.ModelContextProtocol.Server {
+extension ModelContextProtocol.Server {
     /// One named argument of a tool, as its input schema declares it.
     public struct Parameter: Sendable, Hashable {
         public var name: String
@@ -18,7 +18,7 @@ extension LinuxFoundation.ModelContextProtocol.Server {
     }
 }
 
-extension LinuxFoundation.ModelContextProtocol.Server.Parameter {
+extension ModelContextProtocol.Server.Parameter {
     /// The JSON Schema of this parameter's value: its schema, with the description when there is one.
     public var json: JSON {
         guard let description, var members = schema.json.object else { return schema.json }

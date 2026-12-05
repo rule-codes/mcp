@@ -2,7 +2,7 @@ public import JSON
 public import Linux_Foundation_Model_Context_Protocol
 import IETF_RFC_8259
 
-extension LinuxFoundation.ModelContextProtocol.Server {
+extension ModelContextProtocol.Server {
     public struct Tool: Sendable {
         public var definition: LinuxFoundation.ModelContextProtocol.Tool
         public var call: @Sendable (JSON) async -> LinuxFoundation.ModelContextProtocol.Tool.Call.Result
@@ -17,7 +17,7 @@ extension LinuxFoundation.ModelContextProtocol.Server {
     }
 }
 
-extension LinuxFoundation.ModelContextProtocol.Server.Tool {
+extension ModelContextProtocol.Server.Tool {
     public init(
         name: String,
         description: String,
@@ -42,12 +42,12 @@ extension LinuxFoundation.ModelContextProtocol.Server.Tool {
     }
 }
 
-extension LinuxFoundation.ModelContextProtocol.Server.Tool {
+extension ModelContextProtocol.Server.Tool {
     /// A tool whose input schema is built from its parameters, as `[MCP.Server.Parameter].schema` describes.
     public init(
         name: String,
         description: String,
-        parameters: [LinuxFoundation.ModelContextProtocol.Server.Parameter],
+        parameters: [ModelContextProtocol.Server.Parameter],
         annotations: LinuxFoundation.ModelContextProtocol.Tool.Annotations = LinuxFoundation.ModelContextProtocol.Tool.Annotations(),
         call: @escaping @Sendable (JSON) async -> LinuxFoundation.ModelContextProtocol.Tool.Call.Result
     ) {
@@ -63,7 +63,7 @@ extension LinuxFoundation.ModelContextProtocol.Server.Tool {
     }
 }
 
-extension LinuxFoundation.ModelContextProtocol.Server.Tool {
+extension ModelContextProtocol.Server.Tool {
 
     @available(
         *,
@@ -75,7 +75,7 @@ extension LinuxFoundation.ModelContextProtocol.Server.Tool {
         description: String,
         input: JSON,
         isReadOnly: Bool,
-        call: @escaping @Sendable (JSON) async -> MCP.Tool.Call.Result
+        call: @escaping @Sendable (JSON) async -> LinuxFoundation.ModelContextProtocol.Tool.Call.Result
     ) {
         self.init(
             name: name,
