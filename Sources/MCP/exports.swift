@@ -1,2 +1,2 @@
-@_exported public import JSONRPC_JSON_RPC
+@_exported public import JSON_RPC
 @_exported public import Linux_Foundation_Model_Context_Protocol

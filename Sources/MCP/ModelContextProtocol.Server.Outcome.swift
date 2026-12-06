@@ -1,4 +1,4 @@
-package import JSONRPC_JSON_RPC
+package import JSON_RPC
 import Linux_Foundation_Model_Context_Protocol
 
 extension ModelContextProtocol.Server {
