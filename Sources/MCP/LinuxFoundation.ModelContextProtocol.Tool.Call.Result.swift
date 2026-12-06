@@ -1,6 +1,6 @@
+import IETF_RFC_8259
 public import JSON
 public import Linux_Foundation_Model_Context_Protocol
-import IETF_RFC_8259
 
 extension LinuxFoundation.ModelContextProtocol.Tool.Call.Result {
     public init(value: JSON, outcome: Outcome = .succeeded, layout: Layout = .compact) {

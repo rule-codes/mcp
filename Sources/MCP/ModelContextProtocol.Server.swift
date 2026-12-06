@@ -1,7 +1,7 @@
+import IETF_RFC_8259
 import JSON
 package import JSONRPC_JSON_RPC
 public import Linux_Foundation_Model_Context_Protocol
-import IETF_RFC_8259
 
 extension ModelContextProtocol {
     public struct Server: Sendable {

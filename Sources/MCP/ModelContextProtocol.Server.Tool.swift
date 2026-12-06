@@ -1,6 +1,6 @@
+import IETF_RFC_8259
 public import JSON
 public import Linux_Foundation_Model_Context_Protocol
-import IETF_RFC_8259
 
 extension ModelContextProtocol.Server {
     public struct Tool: Sendable {
