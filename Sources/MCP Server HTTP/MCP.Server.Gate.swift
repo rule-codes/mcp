@@ -5,10 +5,8 @@
     public import IETF_RFC_6750
     public import IETF_RFC_9110
 
-    extension ModelContextProtocol.Server {
-        /// A check `MCP.Server.HTTP` makes a request pass before the server reads it. `refuse` returns the response that refuses the
-        /// request, or nil to let it through.
-        public struct Gate: Sendable {
+    extension MCP.Server {
+        @frozen public struct Gate: Sendable {
             public var refuse: @Sendable (IETF.RFC.`9110`.Message.Request<[Byte]>) async -> IETF.RFC.`9110`.Message.Response<[Byte]>?
 
             public init(
@@ -21,13 +19,7 @@
         }
     }
 
-    extension ModelContextProtocol.Server.Gate {
-        /// Lets a request through only when its `Authorization` field holds a Bearer token (RFC 6750 §2.1) that
-        /// `accepts` takes.
-        ///
-        /// A request without Bearer credentials gets 401 with a bare `Bearer` challenge. A token that does not parse,
-        /// or that `accepts` refuses, gets 401 with `error="invalid_token"`. A request with more than one
-        /// `Authorization` field gets 400 with `error="invalid_request"`. Each challenge names `realm` when given.
+    extension MCP.Server.Gate {
         public static func bearer(
             realm: String? = nil,
             accepts: @escaping @Sendable (IETF.RFC.`6750`.Bearer) async -> Bool
@@ -56,9 +48,6 @@
             }
         }
 
-        /// Refuses a cross-origin request with 403: one whose `Origin` field `allows` refuses, that is not one
-        /// serialized origin, or that comes more than once. A request without an `Origin` field passes, since only
-        /// browsers send one.
         public static func origin(
             allows: @escaping @Sendable (IETF.RFC.`6454`.Origin) -> Bool
         ) -> Self {
@@ -72,8 +61,6 @@
             }
         }
 
-        /// Refuses a request whose `Origin` field is not the same origin (RFC 6454 §5) as one of `origins`, as
-        /// `origin(allows:)` does. A `null` origin is the same as none.
         public static func origin(_ origins: [IETF.RFC.`6454`.Origin]) -> Self {
             origin { origin in origins.contains { origin.isSame(as: $0) } }
         }

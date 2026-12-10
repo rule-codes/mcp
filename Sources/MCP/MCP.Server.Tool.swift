@@ -2,8 +2,8 @@ import IETF_RFC_8259
 public import JSON
 public import Linux_Foundation_Model_Context_Protocol
 
-extension ModelContextProtocol.Server {
-    public struct Tool: Sendable {
+extension MCP.Server {
+    @frozen public struct Tool: Sendable {
         public var definition: LinuxFoundation.ModelContextProtocol.Tool
         public var call: @Sendable (JSON) async -> LinuxFoundation.ModelContextProtocol.Tool.Call.Result
 
@@ -17,7 +17,7 @@ extension ModelContextProtocol.Server {
     }
 }
 
-extension ModelContextProtocol.Server.Tool {
+extension MCP.Server.Tool {
     public init(
         name: String,
         description: String,
@@ -42,12 +42,11 @@ extension ModelContextProtocol.Server.Tool {
     }
 }
 
-extension ModelContextProtocol.Server.Tool {
-    /// A tool whose input schema is built from its parameters, as `[MCP.Server.Parameter].schema` describes.
+extension MCP.Server.Tool {
     public init(
         name: String,
         description: String,
-        parameters: [ModelContextProtocol.Server.Parameter],
+        parameters: [MCP.Server.Parameter],
         annotations: LinuxFoundation.ModelContextProtocol.Tool.Annotations = LinuxFoundation.ModelContextProtocol.Tool.Annotations(),
         call: @escaping @Sendable (JSON) async -> LinuxFoundation.ModelContextProtocol.Tool.Call.Result
     ) {
@@ -63,7 +62,7 @@ extension ModelContextProtocol.Server.Tool {
     }
 }
 
-extension ModelContextProtocol.Server.Tool {
+extension MCP.Server.Tool {
 
     @available(
         *,

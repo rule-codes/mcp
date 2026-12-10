@@ -10,69 +10,71 @@ struct `MCP.Server.Input Tests` {
         case thorough
     }
 
-    struct EchoInput: ModelContextProtocol.Server.Input {
-        let text: String
-        let mode: Mode
+    enum Echo {
+        struct Input: MCP.Server.Input {
+            let text: String
+            let mode: Mode
 
-        static var parameters: [ModelContextProtocol.Server.Parameter] {
-            [
-                .init(name: "text", schema: .string, description: "Text to echo"),
-                .init(name: "mode", schema: .choice(of: Mode.self), isRequired: false),
-            ]
-        }
-
-        static func serialize(_ value: Self) -> JSON {
-            .object([("text", .string(value.text)), ("mode", .string(value.mode.rawValue))])
-        }
-
-        static func deserialize(_ json: JSON) throws(JSON.Error) -> Self {
-            guard json["text"].isString else {
-                throw .missingKey("text")
+            static var parameters: [MCP.Server.Parameter] {
+                [
+                    .init(name: "text", schema: .string, description: "Text to echo"),
+                    .init(name: "mode", schema: .choice(of: Mode.self), isRequired: false),
+                ]
             }
-            let text = try String(json: json["text"])
-            let modeRaw: String =
-                if json["mode"].isString {
-                    try String(json: json["mode"])
-                } else {
-                    Mode.fast.rawValue
+
+            static func serialize(_ value: Self) -> JSON {
+                .object([("text", .string(value.text)), ("mode", .string(value.mode.rawValue))])
+            }
+
+            static func deserialize(_ json: JSON) throws(JSON.Error) -> Self {
+                guard json["text"].isString else {
+                    throw .missingKey("text")
                 }
-            guard let mode = Mode(rawValue: modeRaw) else {
-                throw .typeMismatch(expected: "Mode", got: modeRaw)
+                let text = try String(json: json["text"])
+                let modeRaw: String =
+                    if json["mode"].isString {
+                        try String(json: json["mode"])
+                    } else {
+                        Mode.fast.rawValue
+                    }
+                guard let mode = Mode(rawValue: modeRaw) else {
+                    throw .typeMismatch(expected: "Mode", got: modeRaw)
+                }
+                return Self(text: text, mode: mode)
             }
-            return Self(text: text, mode: mode)
-        }
-    }
-
-    struct EchoOutput: JSON.Serializable, Sendable {
-        let echoed: String
-
-        static func serialize(_ value: Self) -> JSON {
-            .object([("echoed", .string(value.echoed))])
         }
 
-        static func deserialize(_ json: JSON) throws(JSON.Error) -> Self {
-            guard json["echoed"].isString else { throw .missingKey("echoed") }
-            return Self(echoed: try String(json: json["echoed"]))
-        }
-    }
+        struct Output: JSON.Serializable, Sendable {
+            let echoed: String
 
-    enum SampleError: Error {
-        case rejected
+            static func serialize(_ value: Self) -> JSON {
+                .object([("echoed", .string(value.echoed))])
+            }
+
+            static func deserialize(_ json: JSON) throws(JSON.Error) -> Self {
+                guard json["echoed"].isString else { throw .missingKey("echoed") }
+                return Self(echoed: try String(json: json["echoed"]))
+            }
+        }
+
+        enum Failure: Swift.Error {
+            case rejected
+        }
     }
 
     @Test
     func `typed tool derives schema and decodes input and encodes output`() async throws {
-        let tool = ModelContextProtocol.Server.Tool(
+        let tool = MCP.Server.Tool(
             name: "typed_echo",
             description: "Echoes with mode.",
-            input: EchoInput.self,
+            input: Echo.Input.self,
             environment: .unmodified
-        ) { input throws(SampleError) -> EchoOutput in
+        ) { input throws(Echo.Failure) -> Echo.Output in
             if input.text.isEmpty { throw .rejected }
-            return EchoOutput(echoed: "\(input.mode.rawValue):\(input.text)")
+            return Echo.Output(echoed: "\(input.mode.rawValue):\(input.text)")
         }
 
-        let server = ModelContextProtocol.Server(
+        let server = MCP.Server(
             name: "typed-test",
             version: "1.0.0",
             instructions: "",

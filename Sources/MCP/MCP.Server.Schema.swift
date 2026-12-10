@@ -1,24 +1,19 @@
 public import JSON
 import Linux_Foundation_Model_Context_Protocol
 
-extension ModelContextProtocol.Server {
-    /// The JSON type of a tool parameter's value.
-    public indirect enum Schema: Sendable, Hashable {
+extension MCP.Server {
+    @frozen public indirect enum Schema: Sendable, Hashable {
         case string
         case integer
         case number
         case boolean
-        /// A string that is one of the given values.
         case choice([String])
-        /// An array whose elements all have one schema.
         case array(Schema)
-        /// A JSON object with no further schema.
         case object
     }
 }
 
-extension ModelContextProtocol.Server.Schema {
-    /// This schema as JSON Schema.
+extension MCP.Server.Schema {
     public var json: JSON {
         switch self {
         case .string: .object([("type", .string("string"))])
