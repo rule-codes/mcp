@@ -20,12 +20,20 @@ let package = Package(
             name: "MCP Server HTTP",
             targets: ["MCP Server HTTP"]
         ),
+        .library(
+            name: "MCP Interface",
+            targets: ["MCP Interface"]
+        ),
     ],
     traits: [
         .trait(
             name: "HTTP",
             description: "MCP Server HTTP: the server over Streamable HTTP, with RFC 9110 requests and responses."
-        )
+        ),
+        .trait(
+            name: "Interface",
+            description: "MCP Interface: the tools of a server from an interface of interface and an implementation of it"
+        ),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/json", branch: "main"),
@@ -43,6 +51,8 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-6750", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-6454", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
+        .package(url: "https://github.com/rule-codes/interface", branch: "main"),
+        .package(url: "https://github.com/rule-codes/operation", branch: "main"),
     ],
     targets: [
         .target(
@@ -65,6 +75,16 @@ let package = Package(
                 .product(name: "IETF RFC 6454", package: "ietf-rfc-6454"),
             ]
         ),
+        .target(
+            name: "MCP Interface",
+            dependencies: [
+                .target(name: "MCP"),
+                .product(name: "JSON", package: "json"),
+                .product(name: "Interface", package: "interface"),
+                .product(name: "Operation", package: "operation"),
+                .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
+            ]
+        ),
         .testTarget(
             name: "MCP Tests",
             dependencies: [
@@ -73,8 +93,19 @@ let package = Package(
             ]
         ),
         .testTarget(
+            name: "MCP Interface Tests",
+            dependencies: [
+                .target(name: "MCP"),
+                .target(name: "MCP Interface"),
+                .product(name: "JSON", package: "json"),
+                .product(name: "JSON Macros", package: "json"),
+                .product(name: "Interface", package: "interface"),
+            ]
+        ),
+        .testTarget(
             name: "MCP Server HTTP Tests",
             dependencies: [
+                .target(name: "MCP"),
                 .target(name: "MCP Server HTTP"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "JSON", package: "json"),
