@@ -3,7 +3,8 @@
     public import MCP
 
     extension MCP.Server.Tool {
-        @frozen public struct Description: Sendable {
+        // UNFROZEN: the description of a tool will gain fields (title, annotations).
+        public struct Description: Sendable {
             public var operation: ObjectIdentifier
             public var names: [String]?
             public var text: String

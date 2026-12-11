@@ -2,7 +2,8 @@ public import JSON
 import Linux_Foundation_Model_Context_Protocol
 
 extension MCP.Server {
-    @frozen public indirect enum Schema: Sendable, Hashable {
+    // UNFROZEN: a list of JSON Schema kinds that will grow.
+    public indirect enum Schema: Sendable, Hashable {
         case string
         case integer
         case number

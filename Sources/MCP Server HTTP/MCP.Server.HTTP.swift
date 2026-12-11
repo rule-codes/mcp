@@ -4,7 +4,8 @@
     public import IETF_RFC_9110
 
     extension MCP.Server {
-        @frozen public struct HTTP: Sendable {
+        // UNFROZEN: the HTTP host of a server will gain settings beyond its gates.
+        public struct HTTP: Sendable {
             public var server: MCP.Server
             public var gates: [MCP.Server.Gate]
 

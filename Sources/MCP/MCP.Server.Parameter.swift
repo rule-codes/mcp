@@ -2,7 +2,8 @@ public import JSON
 import Linux_Foundation_Model_Context_Protocol
 
 extension MCP.Server {
-    @frozen public struct Parameter: Sendable, Hashable {
+    // UNFROZEN: a parameter is a record of schema fields still being designed (defaults, examples).
+    public struct Parameter: Sendable, Hashable {
         public var name: String
         public var schema: Schema
         public var description: String?

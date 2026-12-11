@@ -4,7 +4,8 @@ package import JSON_RPC
 public import Linux_Foundation_Model_Context_Protocol
 
 extension MCP {
-    @frozen public struct Server: Sendable {
+    // UNFROZEN: a server will hold more than tools as the protocol grows (resources, prompts).
+    public struct Server: Sendable {
         public var info: LinuxFoundation.ModelContextProtocol.Implementation
         public var instructions: String?
         public var tools: [MCP.Server.Tool]
