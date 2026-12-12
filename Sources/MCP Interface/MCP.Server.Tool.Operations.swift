@@ -2,13 +2,12 @@
     import IETF_RFC_8259
     public import Interface
     public import JSON
+    public import JSON_Operation
     public import MCP
     public import Operation
 
     extension MCP.Server.Tool {
-        public protocol Operations {
-            associatedtype Owner: Interface::Interface.Structured
-
+        public protocol Operations: Interface::Interface.List.Operations {
             static func tools<Root: Interface::Interface.Structured & Sendable>(
                 of root: Root,
                 at path: Interface::Interface.Path<Root, Owner>,
@@ -32,7 +31,7 @@
     where
         Head: Interface::Interface.Operation.Declared,
         Head.Input: JSON.Coded,
-        Head.Returned: MCP.Server.Tool.Returning,
+        Head.Returned: JSON.Service.Returning,
         Head.Returned.Output == Head.Output,
         Tail: MCP.Server.Tool.Operations,
         Tail.Owner == Head.Owner
@@ -67,16 +66,21 @@
                     inputSchema: IETF.RFC.`8259`.Value(schema)
                 )
             ) { arguments in
-                let input: Head.Input
-                do throws(JSON.Error) {
-                    input = try Head.Input.deserialize(arguments)
-                } catch {
+                switch await Head.serve(arguments, on: path.child(of: root)) {
+                case .invalid(let error):
                     return .failure("invalid arguments: \(error)")
-                }
-                do throws(Head.Failure) {
-                    return Head.Returned.result(of: try await Head.run(path.child(of: root), input))
-                } catch {
+
+                case .failed(let error):
                     return .failure("\(error)")
+
+                case .returned(.none):
+                    return LinuxFoundation.ModelContextProtocol.Tool.Call.Result(value: .object([]))
+
+                case .returned(.some(let value)):
+                    guard value.isObject else {
+                        return LinuxFoundation.ModelContextProtocol.Tool.Call.Result(content: [.text(value.serialize())])
+                    }
+                    return LinuxFoundation.ModelContextProtocol.Tool.Call.Result(value: value)
                 }
             }
         }

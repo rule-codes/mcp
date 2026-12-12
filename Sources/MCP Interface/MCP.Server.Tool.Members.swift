@@ -3,9 +3,7 @@
     public import MCP
 
     extension MCP.Server.Tool {
-        public protocol Members {
-            associatedtype Parent: Interface::Interface.Structured
-
+        public protocol Members: Interface::Interface.List.Members {
             static func tools<Root: Interface::Interface.Structured & Sendable>(
                 of root: Root,
                 below path: Interface::Interface.Path<Root, Parent>,
@@ -29,9 +27,7 @@
     where
         Head: Interface::Interface.Member,
         Head.Value.Structure.Operations: MCP.Server.Tool.Operations,
-        Head.Value.Structure.Operations.Owner == Head.Value,
         Head.Value.Structure.Members: MCP.Server.Tool.Members,
-        Head.Value.Structure.Members.Parent == Head.Value,
         Tail: MCP.Server.Tool.Members,
         Tail.Parent == Head.Owner
     {

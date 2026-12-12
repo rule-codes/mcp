@@ -80,6 +80,7 @@ let package = Package(
             dependencies: [
                 .target(name: "MCP"),
                 .product(name: "JSON", package: "json"),
+                .product(name: "JSON Operation", package: "json"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "Operation", package: "operation"),
                 .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
