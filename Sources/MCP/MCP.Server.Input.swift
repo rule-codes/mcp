@@ -2,7 +2,7 @@ public import JSON
 public import Linux_Foundation_Model_Context_Protocol
 
 extension MCP.Server {
-    public protocol Input: JSON.Serializable, Sendable {
+    public protocol Input: JSON.Coded, Sendable {
         static var parameters: [MCP.Server.Parameter] { get }
     }
 }
@@ -36,7 +36,7 @@ extension MCP.Server.Tool {
         ) { arguments in
             let decoded: Input
             do throws(JSON.Error) {
-                decoded = try Input(json: arguments)
+                decoded = try Input.coder.parse(arguments.serialize())
             } catch {
                 return .failure("invalid arguments: \(error)")
             }
@@ -44,7 +44,7 @@ extension MCP.Server.Tool {
         }
     }
 
-    public init<Input: MCP.Server.Input, Output: JSON.Serializable, Failure: Swift.Error>(
+    public init<Input: MCP.Server.Input, Output: JSON.Coded, Failure: Swift.Error>(
         name: String,
         description: String,
         input _: Input.Type = Input.self,
@@ -60,10 +60,16 @@ extension MCP.Server.Tool {
         ) { (decoded: Input) in
             do throws(Failure) {
                 let output = try await call(decoded)
-                return LinuxFoundation.ModelContextProtocol.Tool.Call.Result(
-                    value: output.json,
-                    layout: layout
-                )
+                var bytes: [UInt8] = []
+                do throws(JSON.Error) {
+                    try Output.coder.serialize(output, into: &bytes)
+                    return LinuxFoundation.ModelContextProtocol.Tool.Call.Result(
+                        value: try JSON.parse(String(decoding: bytes, as: UTF8.self)),
+                        layout: layout
+                    )
+                } catch {
+                    return .failure("invalid output: \(error)")
+                }
             } catch {
                 return .failure("\(error)")
             }

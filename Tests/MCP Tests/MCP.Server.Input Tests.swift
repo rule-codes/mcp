@@ -5,7 +5,7 @@ import Testing
 @Suite
 struct `MCP.Server.Input Tests` {
 
-    enum Mode: String, CaseIterable, Sendable {
+    enum Mode: String, CaseIterable, Sendable, JSON.Coded {
         case fast
         case thorough
     }
@@ -22,39 +22,45 @@ struct `MCP.Server.Input Tests` {
                 ]
             }
 
-            static func serialize(_ value: Self) -> JSON {
-                .object([("text", .string(value.text)), ("mode", .string(value.mode.rawValue))])
+            struct Coder: JSON.Coding {
+                let object = JSON.Object(
+                    JSON.Member("text", JSON.String()),
+                    JSON.Member("mode", Mode.coder, absent: .fast)
+                )
+
+                var shape: JSON.Shape { object.shape }
+
+                func parse(_ input: inout JSON.Span.Stream) throws(JSON.Error) -> Echo.Input {
+                    let output = try object.parse(&input)
+                    return Echo.Input(text: output.0, mode: output.1)
+                }
+
+                func serialize(_ output: borrowing Echo.Input, into buffer: inout [UInt8]) throws(JSON.Error) {
+                    try object.serialize((output.text, output.mode), into: &buffer)
+                }
             }
 
-            static func deserialize(_ json: JSON) throws(JSON.Error) -> Self {
-                guard json["text"].isString else {
-                    throw .missingKey("text")
-                }
-                let text = try String(json: json["text"])
-                let modeRaw: String =
-                    if json["mode"].isString {
-                        try String(json: json["mode"])
-                    } else {
-                        Mode.fast.rawValue
-                    }
-                guard let mode = Mode(rawValue: modeRaw) else {
-                    throw .typeMismatch(expected: "Mode", got: modeRaw)
-                }
-                return Self(text: text, mode: mode)
-            }
+            static var coder: Coder { Coder() }
         }
 
-        struct Output: JSON.Serializable, Sendable {
+        struct Output: JSON.Coded, Sendable {
             let echoed: String
 
-            static func serialize(_ value: Self) -> JSON {
-                .object([("echoed", .string(value.echoed))])
+            struct Coder: JSON.Coding {
+                let object = JSON.Object(JSON.Member("echoed", JSON.String()))
+
+                var shape: JSON.Shape { object.shape }
+
+                func parse(_ input: inout JSON.Span.Stream) throws(JSON.Error) -> Echo.Output {
+                    Echo.Output(echoed: try object.parse(&input))
+                }
+
+                func serialize(_ output: borrowing Echo.Output, into buffer: inout [UInt8]) throws(JSON.Error) {
+                    try object.serialize(output.echoed, into: &buffer)
+                }
             }
 
-            static func deserialize(_ json: JSON) throws(JSON.Error) -> Self {
-                guard json["echoed"].isString else { throw .missingKey("echoed") }
-                return Self(echoed: try String(json: json["echoed"]))
-            }
+            static var coder: Coder { Coder() }
         }
 
         enum Failure: Swift.Error {
