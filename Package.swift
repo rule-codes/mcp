@@ -38,7 +38,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["Macros", "Operation"]),
         .package(
-            url: "https://github.com/rule-codes/jsonrpc-org-json-rpc",
+            url: "https://github.com/rule-codes/json-rpc",
             branch: "main"
         ),
         .package(
@@ -59,7 +59,7 @@ let package = Package(
             name: "MCP",
             dependencies: [
                 .product(name: "JSON", package: "json"),
-                .product(name: "JSON RPC", package: "jsonrpc-org-json-rpc"),
+                .product(name: "JSON RPC", package: "json-rpc"),
                 .product(name: "Linux Foundation Model Context Protocol", package: "linux-foundation-model-context-protocol"),
                 .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
             ]
@@ -69,7 +69,7 @@ let package = Package(
             dependencies: [
                 .target(name: "MCP"),
                 .product(name: "Byte", package: "byte"),
-                .product(name: "JSON RPC", package: "jsonrpc-org-json-rpc"),
+                .product(name: "JSON RPC", package: "json-rpc"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "IETF RFC 6750", package: "ietf-rfc-6750"),
                 .product(name: "IETF RFC 6454", package: "ietf-rfc-6454"),
