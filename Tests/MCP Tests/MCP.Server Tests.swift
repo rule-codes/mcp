@@ -83,7 +83,7 @@ struct `MCP.Server Tests` {
     @Test
     func `a result made pretty carries its text pretty-printed and the same structured content`() throws {
         let value: JSON = .object([("said", "hi")])
-        let pretty = LinuxFoundation.ModelContextProtocol.Tool.Call.Result(value: value, layout: .pretty)
+        let pretty = LinuxFoundation.ModelContextProtocol.Tool.Call.Result(value: value, layout: .indented)
         let compact = LinuxFoundation.ModelContextProtocol.Tool.Call.Result(value: value)
         #expect(pretty.structuredContent == compact.structuredContent)
         #expect(pretty.content != compact.content)

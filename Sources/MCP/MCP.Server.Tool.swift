@@ -61,27 +61,3 @@ extension MCP.Server.Tool {
         )
     }
 }
-
-extension MCP.Server.Tool {
-
-    @available(
-        *,
-        deprecated,
-        message: "rewrite: Tool.init(name: $0, description: $1, input: $2, environment: $3 ? .unmodified : .modified, call: $4)"
-    )
-    public init(
-        name: String,
-        description: String,
-        input: JSON,
-        isReadOnly: Bool,
-        call: @escaping @Sendable (JSON) async -> LinuxFoundation.ModelContextProtocol.Tool.Call.Result
-    ) {
-        self.init(
-            name: name,
-            description: description,
-            input: input,
-            environment: isReadOnly ? .unmodified : .modified,
-            call: call
-        )
-    }
-}

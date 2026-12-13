@@ -1,1 +1,1 @@
-public typealias MCP = `Model Context Protocol`
+public enum MCP {}

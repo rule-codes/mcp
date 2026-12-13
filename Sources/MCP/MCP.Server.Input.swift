@@ -49,7 +49,7 @@ extension MCP.Server.Tool {
         description: String,
         input _: Input.Type = Input.self,
         environment: Environment,
-        layout: LinuxFoundation.ModelContextProtocol.Tool.Call.Result.Layout = .compact,
+        layout: JSON.Layout = .compacted,
         call: @escaping @Sendable (Input) async throws(Failure) -> Output
     ) {
         self.init(
