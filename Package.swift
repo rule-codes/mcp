@@ -42,7 +42,7 @@ let package = Package(
             branch: "main"
         ),
         .package(
-            url: "https://github.com/rule-codes/linux-foundation-model-context-protocol",
+            url: "https://github.com/rule-codes/model-context-protocol",
             branch: "main"
         ),
         .package(url: "https://github.com/rule-codes/ietf-rfc-8259", branch: "main"),
@@ -60,7 +60,7 @@ let package = Package(
             dependencies: [
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON RPC", package: "json-rpc"),
-                .product(name: "Linux Foundation Model Context Protocol", package: "linux-foundation-model-context-protocol"),
+                .product(name: "Model Context Protocol", package: "model-context-protocol"),
                 .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
             ]
         ),

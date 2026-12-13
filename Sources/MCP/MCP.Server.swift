@@ -1,21 +1,21 @@
 import IETF_RFC_8259
 import JSON
 package import JSON_RPC
-public import Linux_Foundation_Model_Context_Protocol
+public import Model_Context_Protocol
 
 extension MCP {
     // UNFROZEN: a server will hold more than tools as the protocol grows (resources, prompts).
     public struct Server: Sendable {
-        public var info: LinuxFoundation.ModelContextProtocol.Implementation
+        public var info: ModelContextProtocol.Implementation
         public var instructions: String?
         public var tools: [MCP.Server.Tool]
-        public var versions: [LinuxFoundation.ModelContextProtocol.Version]
+        public var versions: [ModelContextProtocol.Version]
 
         public init(
-            info: LinuxFoundation.ModelContextProtocol.Implementation,
+            info: ModelContextProtocol.Implementation,
             instructions: String? = nil,
             tools: [MCP.Server.Tool],
-            versions: [LinuxFoundation.ModelContextProtocol.Version] = LinuxFoundation.ModelContextProtocol.Version.all
+            versions: [ModelContextProtocol.Version] = ModelContextProtocol.Version.all
         ) {
             self.info = info
             self.instructions = instructions
@@ -35,7 +35,7 @@ extension MCP.Server {
         tools: [MCP.Server.Tool]
     ) {
         self.init(
-            info: LinuxFoundation.ModelContextProtocol.Implementation(name: name, version: version),
+            info: ModelContextProtocol.Implementation(name: name, version: version),
             instructions: instructions,
             tools: tools
         )
@@ -83,15 +83,15 @@ extension MCP.Server {
     }
 
     func answer(_ request: JSON_RPC::JSON_RPC.Request) async throws(JSON_RPC::JSON_RPC.Error) -> IETF.RFC.`8259`.Value {
-        switch LinuxFoundation.ModelContextProtocol.Method(rawValue: request.method) {
+        switch ModelContextProtocol.Method(rawValue: request.method) {
         case .initialize:
-            let requested = try LinuxFoundation.ModelContextProtocol.Initialize.Parameters(request.params?.value).protocolVersion
+            let requested = try ModelContextProtocol.Initialize.Parameters(request.params?.value).protocolVersion
             guard let newest = versions.max() else {
                 throw JSON_RPC::JSON_RPC.Error(code: .internalError, message: "Server supports no protocol version")
             }
-            return LinuxFoundation.ModelContextProtocol.Initialize.Result(
+            return ModelContextProtocol.Initialize.Result(
                 protocolVersion: versions.contains(requested) ? requested : newest,
-                capabilities: LinuxFoundation.ModelContextProtocol.Capabilities(tools: LinuxFoundation.ModelContextProtocol.Capabilities.Tools()),
+                capabilities: ModelContextProtocol.Capabilities(tools: ModelContextProtocol.Capabilities.Tools()),
                 serverInfo: info,
                 instructions: instructions
             ).value
@@ -100,10 +100,10 @@ extension MCP.Server {
             return .object(IETF.RFC.`8259`.Object())
 
         case .toolsList:
-            return LinuxFoundation.ModelContextProtocol.Tool.List.Result(tools: tools.map(\.definition)).value
+            return ModelContextProtocol.Tool.List.Result(tools: tools.map(\.definition)).value
 
         case .toolsCall:
-            let call = try LinuxFoundation.ModelContextProtocol.Tool.Call(request.params?.value)
+            let call = try ModelContextProtocol.Tool.Call(request.params?.value)
             guard let tool = tools.first(where: { $0.definition.name == call.name }) else {
                 throw JSON_RPC::JSON_RPC.Error(code: .invalidParams, message: "Unknown tool: \(call.name)")
             }

@@ -17,7 +17,7 @@ struct `MCP.Server.Parameter Tests` {
                 MCP.Server.Parameter(name: "tags", schema: .array(.string)),
                 MCP.Server.Parameter(name: "query", schema: .boolean),
             ],
-            annotations: LinuxFoundation.ModelContextProtocol.Tool.Annotations(readOnlyHint: true)
+            annotations: ModelContextProtocol.Tool.Annotations(readOnlyHint: true)
         ) { _ in .failure("unused") }
         let schema = JSON(tool.definition.inputSchema)
         let expected = try JSON.parse(

@@ -1,5 +1,5 @@
 package import JSON_RPC
-import Linux_Foundation_Model_Context_Protocol
+import Model_Context_Protocol
 
 extension MCP.Server {
     package enum Outcome: Sendable {

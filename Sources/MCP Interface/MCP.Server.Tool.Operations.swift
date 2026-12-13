@@ -60,7 +60,7 @@
                 $0.operation == ObjectIdentifier(Head.self) && ($0.names == nil || $0.names == path.names)
             }
             return MCP.Server.Tool(
-                definition: LinuxFoundation.ModelContextProtocol.Tool(
+                definition: ModelContextProtocol.Tool(
                     name: (path.names + [Head.name]).joined(separator: "_"),
                     description: description?.text,
                     inputSchema: IETF.RFC.`8259`.Value(schema)
@@ -74,13 +74,13 @@
                     return .failure("\(error)")
 
                 case .returned(.none):
-                    return LinuxFoundation.ModelContextProtocol.Tool.Call.Result(value: .object([]))
+                    return ModelContextProtocol.Tool.Call.Result(value: .object([]))
 
                 case .returned(.some(let value)):
                     guard value.isObject else {
-                        return LinuxFoundation.ModelContextProtocol.Tool.Call.Result(content: [.text(value.serialize())])
+                        return ModelContextProtocol.Tool.Call.Result(content: [.text(value.serialize())])
                     }
-                    return LinuxFoundation.ModelContextProtocol.Tool.Call.Result(value: value)
+                    return ModelContextProtocol.Tool.Call.Result(value: value)
                 }
             }
         }

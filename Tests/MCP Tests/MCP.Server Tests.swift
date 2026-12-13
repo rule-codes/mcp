@@ -16,7 +16,7 @@ struct `MCP.Server Tests` {
                 input: .object([("type", "object")]),
                 environment: .unmodified
             ) { arguments in
-                LinuxFoundation.ModelContextProtocol.Tool.Call.Result(value: .object([("said", arguments["text"])]))
+                ModelContextProtocol.Tool.Call.Result(value: .object([("said", arguments["text"])]))
             },
             MCP.Server.Tool(
                 name: "fail",
@@ -53,7 +53,7 @@ struct `MCP.Server Tests` {
             #"{"jsonrpc":"2.0","id":"x","method":"initialize","params":{"protocolVersion":"1999-01-01"}}"#
         )
         #expect(String(response.id) == "x")
-        #expect(String(response.result.protocolVersion) == LinuxFoundation.ModelContextProtocol.Version.all[0].rawValue)
+        #expect(String(response.result.protocolVersion) == ModelContextProtocol.Version.all[0].rawValue)
     }
 
     @Test
@@ -83,8 +83,8 @@ struct `MCP.Server Tests` {
     @Test
     func `a result made pretty carries its text pretty-printed and the same structured content`() throws {
         let value: JSON = .object([("said", "hi")])
-        let pretty = LinuxFoundation.ModelContextProtocol.Tool.Call.Result(value: value, layout: .indented)
-        let compact = LinuxFoundation.ModelContextProtocol.Tool.Call.Result(value: value)
+        let pretty = ModelContextProtocol.Tool.Call.Result(value: value, layout: .indented)
+        let compact = ModelContextProtocol.Tool.Call.Result(value: value)
         #expect(pretty.structuredContent == compact.structuredContent)
         #expect(pretty.content != compact.content)
         #expect(pretty.content == [.text(value.serialize(layout: true ? .indented : .compacted))])
@@ -140,7 +140,7 @@ struct `MCP.Server Tests` {
     @Test
     func `an unknown version gets the newest one whatever the order of versions`() async throws {
         let server = MCP.Server(
-            info: LinuxFoundation.ModelContextProtocol.Implementation(name: "test", version: "1.0.0"),
+            info: ModelContextProtocol.Implementation(name: "test", version: "1.0.0"),
             tools: [],
             versions: ["2024-11-05", "2025-06-18", "2025-03-26"]
         )
@@ -156,7 +156,7 @@ struct `MCP.Server Tests` {
     @Test
     func `a server with no versions answers initialize with an internal error`() async throws {
         let server = MCP.Server(
-            info: LinuxFoundation.ModelContextProtocol.Implementation(name: "test", version: "1.0.0"),
+            info: ModelContextProtocol.Implementation(name: "test", version: "1.0.0"),
             tools: [],
             versions: []
         )

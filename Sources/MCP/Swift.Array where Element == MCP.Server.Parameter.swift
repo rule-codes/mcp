@@ -1,5 +1,5 @@
 public import JSON
-import Linux_Foundation_Model_Context_Protocol
+import Model_Context_Protocol
 
 extension Swift.Array where Element == MCP.Server.Parameter {
     public var schema: JSON {

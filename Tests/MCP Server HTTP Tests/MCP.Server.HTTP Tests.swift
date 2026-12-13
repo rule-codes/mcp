@@ -21,7 +21,7 @@
                     description: "Echoes.",
                     parameters: [MCP.Server.Parameter(name: "text", schema: .string)]
                 ) { arguments in
-                    LinuxFoundation.ModelContextProtocol.Tool.Call.Result(value: .object([("said", arguments["text"])]))
+                    ModelContextProtocol.Tool.Call.Result(value: .object([("said", arguments["text"])]))
                 }
             ]
         )

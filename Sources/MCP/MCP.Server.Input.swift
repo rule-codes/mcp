@@ -1,5 +1,5 @@
 public import JSON
-public import Linux_Foundation_Model_Context_Protocol
+public import Model_Context_Protocol
 
 extension MCP.Server {
     public protocol Input: JSON.Coded, Sendable {
@@ -21,9 +21,9 @@ extension MCP.Server.Tool {
         description: String,
         input _: Input.Type = Input.self,
         environment: Environment,
-        call: @escaping @Sendable (Input) async -> LinuxFoundation.ModelContextProtocol.Tool.Call.Result
+        call: @escaping @Sendable (Input) async -> ModelContextProtocol.Tool.Call.Result
     ) {
-        let annotations = LinuxFoundation.ModelContextProtocol.Tool.Annotations(
+        let annotations = ModelContextProtocol.Tool.Annotations(
             readOnlyHint: environment == .unmodified,
             destructiveHint: false,
             openWorldHint: false
@@ -63,7 +63,7 @@ extension MCP.Server.Tool {
                 var bytes: [UInt8] = []
                 do throws(JSON.Error) {
                     try Output.coder.serialize(output, into: &bytes)
-                    return LinuxFoundation.ModelContextProtocol.Tool.Call.Result(
+                    return ModelContextProtocol.Tool.Call.Result(
                         value: try JSON.parse(String(decoding: bytes, as: UTF8.self)),
                         layout: layout
                     )

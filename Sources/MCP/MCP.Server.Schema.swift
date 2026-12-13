@@ -1,5 +1,5 @@
 public import JSON
-import Linux_Foundation_Model_Context_Protocol
+import Model_Context_Protocol
 
 extension MCP.Server {
     // UNFROZEN: a list of JSON Schema kinds that will grow.

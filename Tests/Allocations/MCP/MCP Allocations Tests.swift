@@ -1,7 +1,7 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
     import JSON
-    import Linux_Foundation_Model_Context_Protocol
+    import Model_Context_Protocol
     import MCP
     import Testing
 
@@ -11,8 +11,8 @@
 
         @Test
         func `failure builds its error object, its text and its structured value`() {
-            Self.record("LinuxFoundation.ModelContextProtocol.Tool.Call.Result.failure(_:)", expected: 4) {
-                Benchmark.consume(LinuxFoundation.ModelContextProtocol.Tool.Call.Result.failure("a"))
+            Self.record("ModelContextProtocol.Tool.Call.Result.failure(_:)", expected: 4) {
+                Benchmark.consume(ModelContextProtocol.Tool.Call.Result.failure("a"))
             }
         }
 
