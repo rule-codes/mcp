@@ -36,7 +36,7 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/json", branch: "main"),
+        .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["Macros", "Operation"]),
         .package(
             url: "https://github.com/rule-codes/jsonrpc-org-json-rpc",
             branch: "main"
