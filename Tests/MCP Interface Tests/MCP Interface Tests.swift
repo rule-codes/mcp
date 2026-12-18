@@ -127,6 +127,37 @@
                 #expect(String(tools[3].description) == "Cancels one parcel.")
                 #expect(tools[0].description == JSON.null && tools[1].description == JSON.null && tools[4].description == JSON.null)
             }
+
+            @Test
+            func `One operation gives one tool, its name led by the description's prefix and its annotations by its environment`() async throws {
+                let api = Depot.API.fake(log: Depot.Log())
+                let ping = MCP.Server.Tool(
+                    Depot.API.Ping.self,
+                    of: api,
+                    MCP.Server.Tool.Description(Depot.API.Ping.self, prefix: "depot", environment: .unmodified, "Answers whether the depot is up.")
+                )
+                #expect(ping.definition.name == "depot_ping")
+                #expect(ping.definition.description == "Answers whether the depot is up.")
+                #expect(ping.definition.annotations?.readOnlyHint == true)
+                let plain = MCP.Server.Tool(Depot.API.Ping.self, of: api)
+                #expect(plain.definition.name == "ping")
+                #expect(plain.definition.annotations == nil)
+                let answer = await ping.call(.object([]))
+                #expect(answer.isError != true)
+            }
+
+            @Test
+            func `A member's description and a choice of values are in the schema`() throws {
+                let shape = JSON.Shape.object([
+                    JSON.Shape.Member(key: "size", shape: .choice(["small", "large"]), isRequired: true, description: "How large.")
+                ])
+                #expect(
+                    shape.schema
+                        == (try JSON.parse(
+                            #"{"type":"object","properties":{"size":{"type":"string","enum":["small","large"],"description":"How large."}},"required":["size"]}"#
+                        ))
+                )
+            }
         }
     }
 #endif

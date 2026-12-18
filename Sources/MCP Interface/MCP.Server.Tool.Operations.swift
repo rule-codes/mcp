@@ -41,14 +41,22 @@
             at path: Interface::Interface.Path<Root, Head.Owner>,
             descriptions: [MCP.Server.Tool.Description]
         ) -> [MCP.Server.Tool] {
-            [tool(of: root, at: path, descriptions: descriptions)] + Tail.tools(of: root, at: path, descriptions: descriptions)
+            [MCP.Server.Tool(Head.self, of: root, at: path, descriptions: descriptions)] + Tail.tools(of: root, at: path, descriptions: descriptions)
         }
+    }
 
-        static func tool<Root: Interface::Interface.Structured & Sendable>(
+    extension MCP.Server.Tool {
+        public init<Root: Interface::Interface.Structured & Sendable, Head: Interface::Interface.Operation.Declared>(
+            _ operation: Head.Type,
             of root: Root,
             at path: Interface::Interface.Path<Root, Head.Owner>,
-            descriptions: [MCP.Server.Tool.Description]
-        ) -> MCP.Server.Tool {
+            descriptions: [MCP.Server.Tool.Description] = []
+        )
+        where
+            Head.Input: JSON.Coded,
+            Head.Returned: JSON.Service.Returning,
+            Head.Returned.Output == Head.Output
+        {
             let shape = Head.Input.coder.shape
             let schema: JSON =
                 if case .object = shape {
@@ -59,11 +67,13 @@
             let description = descriptions.first {
                 $0.operation == ObjectIdentifier(Head.self) && ($0.names == nil || $0.names == path.names)
             }
-            return MCP.Server.Tool(
+            let names = (description?.prefix.map { [$0] } ?? []) + path.names + [Head.name]
+            self.init(
                 definition: ModelContextProtocol.Tool(
-                    name: (path.names + [Head.name]).joined(separator: "_"),
+                    name: names.joined(separator: "_"),
                     description: description?.text,
-                    inputSchema: IETF.RFC.`8259`.Value(schema)
+                    inputSchema: IETF.RFC.`8259`.Value(schema),
+                    annotations: description?.environment?.annotations
                 )
             ) { arguments in
                 switch await Head.serve(arguments, on: path.child(of: root)) {
@@ -83,6 +93,20 @@
                     return ModelContextProtocol.Tool.Call.Result(value: value)
                 }
             }
+        }
+
+        public init<Head: Interface::Interface.Operation.Declared>(
+            _ operation: Head.Type,
+            of owner: Head.Owner,
+            _ description: MCP.Server.Tool.Description? = nil
+        )
+        where
+            Head.Owner: Sendable,
+            Head.Input: JSON.Coded,
+            Head.Returned: JSON.Service.Returning,
+            Head.Returned.Output == Head.Output
+        {
+            self.init(operation, of: owner, at: .root, descriptions: description.map { [$0] } ?? [])
         }
     }
 #endif

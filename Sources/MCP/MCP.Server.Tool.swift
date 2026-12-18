@@ -25,17 +25,12 @@ extension MCP.Server.Tool {
         environment: Environment,
         call: @escaping @Sendable (JSON) async -> ModelContextProtocol.Tool.Call.Result
     ) {
-        let annotations = ModelContextProtocol.Tool.Annotations(
-            readOnlyHint: environment == .unmodified,
-            destructiveHint: false,
-            openWorldHint: false
-        )
         self.init(
             definition: ModelContextProtocol.Tool(
                 name: name,
                 description: description,
                 inputSchema: IETF.RFC.`8259`.Value(input),
-                annotations: annotations
+                annotations: environment.annotations
             ),
             call: call
         )

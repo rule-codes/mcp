@@ -24,6 +24,9 @@ extension JSON.Shape {
         case .dictionary(let value):
             return .object([("type", .string("object")), ("additionalProperties", value.schema)])
 
+        case .choice(let values):
+            return .object([("type", .string("string")), ("enum", .array(values.map(JSON.string)))])
+
         case .optional(let wrapped):
             return .object([("anyOf", .array([wrapped.schema, .object([("type", .string("null"))])]))])
 
@@ -34,7 +37,7 @@ extension JSON.Shape {
             properties.reserveCapacity(members.count)
             required.reserveCapacity(members.count)
             for member in members where seen.insert(member.key).inserted {
-                properties.append((member.key, member.shape.schema))
+                properties.append((member.key, member.schema))
                 if member.isRequired { required.append(.string(member.key)) }
             }
             var schema: [(String, JSON)] = [("type", .string("object")), ("properties", .object(properties))]
