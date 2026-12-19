@@ -59,35 +59,35 @@ extension MCP.Server {
             message = try JSON.Decode.parse(line)
         } catch {
             return .refusal(
-                JSON_RPC::JSON_RPC.Response(
+                JSON_RPC::JSONRPC.Response(
                     id: .null,
-                    result: .failure(JSON_RPC::JSON_RPC.Error(code: .parseError, message: "Parse error"))
+                    result: .failure(JSON_RPC::JSONRPC.Error(code: .parseError, message: "Parse error"))
                 )
             )
         }
         if message.object != nil, message["method"] == nil { return .none }
-        let request: JSON_RPC::JSON_RPC.Request
-        do throws(JSON_RPC::JSON_RPC.Error) {
-            request = try JSON_RPC::JSON_RPC.Request(message)
+        let request: JSON_RPC::JSONRPC.Request
+        do throws(JSON_RPC::JSONRPC.Error) {
+            request = try JSON_RPC::JSONRPC.Request(message)
         } catch {
-            return .refusal(JSON_RPC::JSON_RPC.Response(id: .null, result: .failure(error)))
+            return .refusal(JSON_RPC::JSONRPC.Response(id: .null, result: .failure(error)))
         }
         guard let id = request.id else { return .none }
-        let result: Swift::Result<IETF.RFC.`8259`.Value, JSON_RPC::JSON_RPC.Error>
-        do throws(JSON_RPC::JSON_RPC.Error) {
+        let result: Swift::Result<IETF.RFC.`8259`.Value, JSON_RPC::JSONRPC.Error>
+        do throws(JSON_RPC::JSONRPC.Error) {
             result = .success(try await answer(request))
         } catch {
             result = .failure(error)
         }
-        return .answer(JSON_RPC::JSON_RPC.Response(id: id, result: result))
+        return .answer(JSON_RPC::JSONRPC.Response(id: id, result: result))
     }
 
-    func answer(_ request: JSON_RPC::JSON_RPC.Request) async throws(JSON_RPC::JSON_RPC.Error) -> IETF.RFC.`8259`.Value {
+    func answer(_ request: JSON_RPC::JSONRPC.Request) async throws(JSON_RPC::JSONRPC.Error) -> IETF.RFC.`8259`.Value {
         switch ModelContextProtocol.Method(rawValue: request.method) {
         case .initialize:
             let requested = try ModelContextProtocol.Initialize.Parameters(request.params?.value).protocolVersion
             guard let newest = versions.max() else {
-                throw JSON_RPC::JSON_RPC.Error(code: .internalError, message: "Server supports no protocol version")
+                throw JSON_RPC::JSONRPC.Error(code: .internalError, message: "Server supports no protocol version")
             }
             return ModelContextProtocol.Initialize.Result(
                 protocolVersion: versions.contains(requested) ? requested : newest,
@@ -105,16 +105,16 @@ extension MCP.Server {
         case .toolsCall:
             let call = try ModelContextProtocol.Tool.Call(request.params?.value)
             guard let tool = tools.first(where: { $0.definition.name == call.name }) else {
-                throw JSON_RPC::JSON_RPC.Error(code: .invalidParams, message: "Unknown tool: \(call.name)")
+                throw JSON_RPC::JSONRPC.Error(code: .invalidParams, message: "Unknown tool: \(call.name)")
             }
             return await tool.call(JSON(.object(call.arguments))).value
 
         default:
-            throw JSON_RPC::JSON_RPC.Error(code: .methodNotFound, message: "Method not found")
+            throw JSON_RPC::JSONRPC.Error(code: .methodNotFound, message: "Method not found")
         }
     }
 
-    package static func line(_ response: JSON_RPC::JSON_RPC.Response) -> String {
+    package static func line(_ response: JSON_RPC::JSONRPC.Response) -> String {
         JSON(response.value).serialize()
     }
 }
