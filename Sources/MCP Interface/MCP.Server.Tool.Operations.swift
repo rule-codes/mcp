@@ -57,16 +57,21 @@
             Head.Returned: JSON.Service.Returning,
             Head.Returned.Output == Head.Output
         {
-            let shape = Head.Input.coder.shape
-            let schema: JSON =
-                if case .object = shape {
-                    shape.schema
-                } else {
-                    .object([("type", .string("object"))])
-                }
             let description = descriptions.first {
                 $0.operation == ObjectIdentifier(Head.self) && ($0.names == nil || $0.names == path.names)
             }
+            let schema: JSON =
+                if case .object(let members) = Head.Input.coder.shape {
+                    JSON.Shape.object(
+                        members.map { member in
+                            var member = member
+                            member.description = member.description ?? description?.members[member.key]
+                            return member
+                        }
+                    ).schema
+                } else {
+                    .object([("type", .string("object"))])
+                }
             let names = (description?.prefix.map { [$0] } ?? []) + path.names + [Head.name]
             self.init(
                 definition: ModelContextProtocol.Tool(

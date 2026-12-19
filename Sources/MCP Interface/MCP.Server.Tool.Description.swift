@@ -10,12 +10,14 @@
             public var text: String
             public var prefix: String?
             public var environment: MCP.Server.Tool.Environment?
+            public var members: [String: String]
 
             public init<Operation: Interface::Interface.Operation.Declared>(
                 _ operation: Operation.Type,
                 under names: [String]? = nil,
                 prefix: String? = nil,
                 environment: MCP.Server.Tool.Environment? = nil,
+                members: [String: String] = [:],
                 _ text: String
             ) {
                 self.operation = ObjectIdentifier(operation)
@@ -23,6 +25,7 @@
                 self.prefix = prefix
                 self.environment = environment
                 self.text = text
+                self.members = members
             }
         }
     }
